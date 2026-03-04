@@ -1,0 +1,297 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ca"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Toreros 2.0 - Carnaval 2025&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS CDN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- React &amp; ReactDOM CDN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Babel for JSX --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Lucide Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-in { animation: fadeIn 0.3s ease-out; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-yellow-50 text-gray-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useEffect, useMemo } = React;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Helper for icons (simulating Lucide-React with vanilla Lucide)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Icon = ({ name, size = 24, className = "", strokeWidth = 2 }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ref = React.useRef(null);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (ref.current) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ref.current.innerHTML = lucide.createIcons({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>icons: { [name]: lucide[name] },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>attrs: { strokeWidth, width: size, height: size }</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, [name, size, strokeWidth]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return &lt;span ref={ref} className={`inline-block ${className}`} /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const App = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [activeTab, setActiveTab] = useState('home');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [language, setLanguage] = useState('ca');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [registrations, setRegistrations] = useState([]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [adminPassword, setAdminPassword] = useState('');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [news, setNews] = useState([]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [newNews, setNewNews] = useState({ title_ca: '', title_es: '', content_ca: '', content_es: '' });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [participants, setParticipants] = useState([{ id: Date.now(), name: '', age: '', phone: '', gender: 'Noi' }]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [file, setFile] = useState(null);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [showSuccess, setShowSuccess] = useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const texts = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ca: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "Carnaval 2025", subtitle: "Inscripcions Carrossa", home: "Inici", register: "Inscripció",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>info: "Informació", news: "Notícies", gallery: "Galeria", admin: "Admin", name: "Nom i Cognoms",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>age: "Edat", phone: "Telèfon de contacte", gender: "Sexe", male: "Noi", female: "Noia",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>upload: "Pujar Justificant (PDF/Foto)", submit: "Confirmar Inscripció", price_tag: "Total de la colla:",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>first_payment: "Pagament Inscripció (Ara):", pending_payment: "Pendent resta de terminis:",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>rues: "Rues confirmades:", prices: "Preus totals per edat:", adult: "Adult (18+ anys): 140€",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>youth: "Joves (15-17 anys): 120€", child: "Nens (7-14 anys): 90€", small: "Petits (4-7 anys): 50€",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>success: "Inscripcions enviades correctament!", empty_admin: "No hi ha inscripcions encara.",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>add_member: "Afegir un altre participant", member: "Participant", no_news: "No hi ha cap notícia publicada encara.",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>admin_lock: "Accés Restringit Administrador", pass_placeholder: "Introdueix la contrasenya...",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>login: "Entrar", payment_plan: "Pla de pagament fraccionat:", manage_news: "Gestionar Notícies",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>publish: "Publicar Notícia", title_news: "Títol", content_news: "Contingut", lang_ca: "Català", lang_es: "Espanyol"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>es: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "Carnaval 2025", subtitle: "Inscripciones Carroza", home: "Inicio", register: "Inscripción",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>info: "Información", news: "Noticias", gallery: "Galería", admin: "Admin", name: "Nombre y Apellidos",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>age: "Edad", phone: "Teléfono de contacto", gender: "Sexo", male: "Chico", female: "Chica",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>upload: "Subir Justificante (PDF/Foto)", submit: "Confirmar Inscripción", price_tag: "Total del grupo:",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>first_payment: "Pago Inscripción (Ahora):", pending_payment: "Pendiente resto de plazos:",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>rues: "Rúas confirmadas:", prices: "Precios totales por edad:", adult: "Adulto (18+ años): 140€",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>youth: "Jóvenes (15-17 años): 120€", child: "Niños (7-14 años): 90€", small: "Pequeños (4-7 años): 50€",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>success: "¡Inscripciones enviadas correctamente!", empty_admin: "No hay inscripciones todavía.",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>add_member: "Añadir otro participante", member: "Participante", no_news: "No hay noticias publicadas todavía.",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>admin_lock: "Acceso Restringido Administrador", pass_placeholder: "Introduce la contraseña...",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>login: "Entrar", payment_plan: "Plan de pago fraccionado:", manage_news: "Gestionar Noticias",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>publish: "Publicar Noticia", title_news: "Título", content_news: "Contenido", lang_ca: "Catalán", lang_es: "Español"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const t = texts[language];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const calculateDetails = (age) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const a = parseInt(age || 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let total = a &gt;= 18 ? 140 : a &gt;= 15 ? 120 : a &gt;= 7 ? 90 : a &gt;= 4 ? 50 : 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const p1 = total &gt; 0 ? 50 : 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const p2 = total &gt; 50 ? Math.min(50, total - 50) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const p3 = total - p1 - p2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return { total, p1, p2, p3 };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totals = useMemo(() =&gt; participants.reduce((acc, p) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const d = calculateDetails(p.age);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return { total: acc.total + d.total, p1: acc.p1 + d.p1, rest: acc.rest + (d.total - d.p1) };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, { total: 0, p1: 0, rest: 0 }), [participants]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleRegister = (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const reg = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>groupId: Date.now(),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>members: participants.map(p =&gt; ({ ...p, details: calculateDetails(p.age) })),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>summary: totals,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>date: new Date().toLocaleDateString(),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fileName: file ? file.name : 'Cap arxiu'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setRegistrations([...registrations, reg]);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setShowSuccess(true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; { setShowSuccess(false); setActiveTab('home'); setParticipants([{ id: Date.now(), name: '', age: '', phone: '', gender: 'Noi' }]); }, 2000);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="min-h-screen pb-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Header */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;header className="bg-red-600 text-yellow-400 p-6 shadow-lg rounded-b-3xl border-b-4 border-yellow-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="flex justify-between items-center max-w-4xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h1 className="text-3xl font-black uppercase italic"&gt;{t.title}&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p className="text-yellow-200 font-bold"&gt;{t.subtitle}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onClick={() =&gt; setLanguage(language === 'ca' ? 'es' : 'ca')} className="bg-yellow-400 text-red-700 px-4 py-2 rounded-2xl font-black text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{language === 'ca' ? 'ESPAÑOL' : 'CATALÀ'}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;main className="max-w-4xl mx-auto p-4 pt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{activeTab === 'home' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="space-y-6 animate-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white border-4 border-red-600 p-6 rounded-3xl shadow-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 className="text-2xl font-black text-red-600 mb-4 flex items-center gap-2 italic uppercase"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;Icon name="Info" /&gt; {t.rues}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-black"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{['Cunit', 'Calafell Poble', 'Calafell Platja', 'Segur de Calafell'].map(r =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div key={r} className="flex items-center gap-3 bg-red-50 p-4 rounded-2xl border-2 border-red-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;Icon name="CheckCircle2" className="text-red-500" /&gt; {r}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-red-600 text-yellow-400 p-6 rounded-3xl shadow-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 className="text-2xl font-black mb-4 italic uppercase"&gt;{t.payment_plan}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;ul className="space-y-2 font-bold opacity-90"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;li&gt;• 1r Pagament: 50€ (Inscripció)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;li&gt;• 2n Pagament: 50€ (o restant nens 7-14)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;li&gt;• 3r Pagament: Restant (Adults i Joves)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{activeTab === 'register' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;form onSubmit={handleRegister} className="space-y-6 animate-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white border-4 border-red-600 p-6 rounded-3xl shadow-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 className="text-2xl font-black text-red-600 text-center uppercase mb-6 italic"&gt;{t.register}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{participants.map((p, index) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div key={p.id} className="relative p-5 bg-gray-50 rounded-2xl border-2 border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className="absolute -top-3 left-4 bg-red-600 text-yellow-400 px-3 py-1 rounded-full text-[10px] font-black uppercase"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>{t.member} #{index + 1}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;input placeholder={t.name} type="text" required className="p-4 bg-white rounded-xl border-2 border-gray-100 outline-none font-bold" value={p.name} onChange={e =&gt; setParticipants(participants.map(item =&gt; item.id === p.id ? {...item, name: e.target.value} : item))} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;div className="grid grid-cols-2 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;input placeholder={t.age} type="number" required className="p-4 bg-white rounded-xl border-2 border-gray-100 outline-none font-bold" value={p.age} onChange={e =&gt; setParticipants(participants.map(item =&gt; item.id === p.id ? {...item, age: e.target.value} : item))} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;select className="p-4 bg-white rounded-xl border-2 border-gray-100 outline-none font-bold" value={p.gender} onChange={e =&gt; setParticipants(participants.map(item =&gt; item.id === p.id ? {...item, gender: e.target.value} : item))}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;option value="Noi"&gt;{t.male}&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;option value="Noia"&gt;{t.female}&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;input placeholder={t.phone} type="tel" required className="p-4 bg-white rounded-xl border-2 border-gray-100 outline-none font-bold md:col-span-2" value={p.phone} onChange={e =&gt; setParticipants(participants.map(item =&gt; item.id === p.id ? {...item, phone: e.target.value} : item))} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button type="button" onClick={() =&gt; setParticipants([...participants, {id: Date.now(), name: '', age: '', phone: '', gender: 'Noi'}])} className="w-full mt-6 border-4 border-dashed border-red-200 p-4 rounded-2xl text-red-400 font-black uppercase hover:bg-red-50 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>+ {t.add_member}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-red-600 p-5 rounded-2xl flex justify-between items-center text-yellow-400 shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="font-black uppercase"&gt;{t.first_payment}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="text-3xl font-black italic"&gt;{totals.p1}€&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button type="submit" className="w-full bg-red-600 text-yellow-400 p-6 rounded-2xl font-black text-xl hover:bg-red-700 shadow-lg uppercase italic active:scale-95 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{t.submit}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{activeTab === 'news' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="space-y-4 animate-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 className="text-2xl font-black text-red-600 uppercase italic mb-4"&gt;{t.news}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{news.length === 0 ? &lt;div className="text-center py-12 text-gray-400 font-black uppercase"&gt;{t.no_news}&lt;/div&gt; :<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>news.map(n =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div key={n.id} className="bg-white p-6 rounded-3xl shadow-md border-l-8 border-red-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3 className="text-xl font-black"&gt;{language === 'ca' ? n.title_ca : n.title_es}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p className="text-gray-600 mt-2"&gt;{language === 'ca' ? n.content_ca : n.content_es}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{activeTab === 'admin' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="animate-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{!isAdminAuthenticated ? (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="bg-white border-4 border-red-600 p-8 rounded-3xl shadow-xl max-w-sm mx-auto text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;Icon name="Lock" size={48} className="mx-auto text-red-600 mb-4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h2 className="text-xl font-black text-red-600 uppercase mb-6 italic"&gt;{t.admin_lock}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;form onSubmit={e =&gt; { e.preventDefault(); if(adminPassword === 'Toreros2.0') setIsAdminAuthenticated(true); else alert('Clau incorrecta'); }} className="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input type="password" placeholder={t.pass_placeholder} className="w-full p-4 bg-gray-100 rounded-xl border-2 border-transparent focus:border-red-600 outline-none text-center font-bold" value={adminPassword} onChange={e =&gt; setAdminPassword(e.target.value)} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;button type="submit" className="w-full bg-red-600 text-yellow-400 p-4 rounded-xl font-black uppercase shadow-lg"&gt;{t.login}&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;h2 className="text-2xl font-black text-red-600 uppercase italic"&gt;Admin Panel&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;button onClick={() =&gt; setIsAdminAuthenticated(false)} className="text-xs font-black text-gray-400"&gt;Sortir&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{registrations.map(reg =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div key={reg.groupId} className="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-red-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className="bg-red-600 p-4 flex justify-between items-center text-yellow-400 font-black italic uppercase text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;span&gt;Inscripció {reg.groupId}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;span&gt;Total: {reg.summary.total}€&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className="p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>{reg.members.map((m, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;div key={i} className="flex justify-between items-center border-b pb-2 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>&lt;p className="font-bold"&gt;{m.name}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>&lt;p className="text-[10px] uppercase font-black text-red-500"&gt;{m.phone}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;div className="text-right font-black text-red-600"&gt;{m.details.total}€&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Nav */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;nav className="fixed bottom-0 left-0 right-0 bg-yellow-400 border-t-4 border-red-600 px-2 py-3 flex justify-around items-center z-50 rounded-t-2xl shadow-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{[</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{ id: 'home', icon: 'Info', label: t.home },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{ id: 'register', icon: 'UserPlus', label: t.register },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{ id: 'news', icon: 'Newspaper', label: t.news },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{ id: 'admin', icon: 'Settings', label: t.admin },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>].map(item =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button key={item.id} onClick={() =&gt; setActiveTab(item.id)} className={`flex flex-col items-center gap-1 ${activeTab === item.id ? 'text-red-600 scale-110 font-black' : 'text-red-800 opacity-50'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icon name={item.icon} size={24} strokeWidth={activeTab === item.id ? 3 : 2} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="text-[10px] uppercase"&gt;{item.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{showSuccess &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="fixed inset-0 z-[100] flex items-center justify-center bg-red-600/95 backdrop-blur-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="text-center text-yellow-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icon name="CheckCircle2" size={100} className="mb-4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 className="text-3xl font-black uppercase italic"&gt;{t.success}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
